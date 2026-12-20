@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мама, я тебя очень люблю</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+        :root {
+            --pink: #e8a0bf;
+            --deep-pink: #c44569;
+            --soft-pink: #fce4ec;
+            --cream: #fff8f5;
+            --gold: #d4a373;
+            --text: #3d2c2e;
+            --light-text: #6b4f4f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #fff8f5 0%, #fce4ec 50%, #fff5f7 100%);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts background */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.15;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 40%, #f48fb1 100%);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.4) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.3) 0%, transparent 40%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--deep-pink);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 700;
+            color: #5c2a3a;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(196, 69, 105, 0.15);
+        }
+
+        .header-text {
+            font-size: 1.25rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: var(--deep-pink);
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 5rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--deep-pink);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '♥';
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--pink);
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 50px rgba(196, 69, 105, 0.08);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(232, 160, 191, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(196, 69, 105, 0.12);
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--deep-pink);
+            font-weight: 600;
+        }
+
+        /* Reasons list */
+        .reasons {
+            list-style: none;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .reasons li {
+            background: white;
+            padding: 1.4rem 1.6rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            box-shadow: 0 8px 30px rgba(196, 69, 105, 0.06);
+            border-left: 4px solid var(--pink);
+            transition: all 0.3s ease;
+        }
+
+        .reasons li:hover {
+            border-left-color: var(--deep-pink);
+            transform: translateX(8px);
+        }
+
+        .reasons .num {
+            background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .reasons .text {
+            font-size: 1.05rem;
+            padding-top: 0.3rem;
+        }
+
+        /* Letter section */
+        .letter {
+            background: linear-gradient(145deg, #fff9f7, #fff0f3);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(196, 69, 105, 0.1);
+            border: 1px solid rgba(232, 160, 191, 0.4);
+        }
+
+        .letter::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--pink);
+            opacity: 0.25;
+            line-height: 1;
+        }
+
+        .letter p {
+            font-size: 1.15rem;
+            margin-bottom: 1.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter .signature {
+            margin-top: 2.5rem;
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--deep-pink);
+            font-style: italic;
+        }
+
+        /* Memories */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .memory {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 35px rgba(196, 69, 105, 0.07);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .memory:hover {
+            transform: translateY(-8px);
+        }
+
+        .memory .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .memory h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-pink);
+            margin-bottom: 0.7rem;
+        }
+
+        .memory p {
+            font-size: 0.98rem;
+            color: var(--light-text);
+        }
+
+        /* Promise section */
+        .promise {
+            background: linear-gradient(135deg, #c44569, #e8a0bf);
+            color: white;
+            border-radius: 28px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(196, 69, 105, 0.25);
+        }
+
+        .promise h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .promise p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            max-width: 650px;
+            margin: 0 auto 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+            background: linear-gradient(180deg, transparent, #fce4ec);
+        }
+
+        footer .big-heart {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        footer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-pink);
+            margin-bottom: 0.8rem;
+        }
+
+        footer p {
+            color: var(--light-text);
+            font-size: 1.05rem;
+        }
+
+        /* Decorative line */
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--pink), transparent);
+            margin: 0 auto 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            section {
+                padding: 3.5rem 1.2rem;
+            }
+            .card, .letter, .promise {
+                padding: 1.8rem 1.4rem;
+            }
+            .reasons li {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Hero -->
+    <header>
+        <div class="header-content">
+            <p class="subtitle">Для самой дорогой женщины в мире</p>
+            <h1>Мама,<br>я тебя очень сильно люблю</h1>
+            <p class="header-text">
+                Эти слова не могут передать и малой доли того, что я чувствую.  
+                Но я всё равно хочу сказать тебе это снова и снова.
+            </p>
+        </div>
+        <div class="scroll-hint">↓ листай вниз ↓</div>
+    </header>
+
+    <!-- Почему я люблю -->
+    <section>
+        <h2 class="section-title">Почему я тебя люблю</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+            <p>
+                Мама, ты — мой первый дом. Ещё до того, как я научился говорить,  
+                ты уже знала, что мне нужно. Ты чувствовала каждый мой вздох,  
+                каждую слезинку и каждую улыбку.
+            </p>
+            <p>
+                Ты научила меня не только ходить и говорить, но и <span class="highlight">любить</span>,  
+                <span class="highlight">прощать</span> и <span class="highlight">верить</span> в добро.  
+                Ты всегда была рядом — и в самые светлые дни, и в самые тёмные ночи.
+            </p>
+            <p>
+                Когда мне было страшно — ты держала меня за руку.  
+                Когда я падал — ты поднимала.  
+                Когда я сомневался в себе — ты верила в меня сильнее, чем я сам.
+            </p>
+        </div>
+
+        <ul class="reasons">
+            <li>
+                <span class="num">1</span>
+                <span class="text">За то, что ты всегда находишь правильные слова, даже когда я молчу.</span>
+            </li>
+            <li>
+                <span class="num">2</span>
+                <span class="text">За твои объятия, в которых весь мир становится безопасным и тёплым.</span>
+            </li>
+            <li>
+                <span class="num">3</span>
+                <span class="text">За то, что ты никогда не переставала верить в меня, даже когда я сам терял веру.</span>
+            </li>
+            <li>
+                <span class="num">4</span>
+                <span class="text">За твою бесконечную доброту и терпение, которые кажутся мне чудом.</span>
+            </li>
+            <li>
+                <span class="num">5</span>
+                <span class="text">За то, что ты умеешь радоваться моим успехам так, будто это твои собственные.</span>
+            </li>
+            <li>
+                <span class="num">6</span>
+                <span class="text">За твои советы, которые я иногда не слушаю… но потом всегда вспоминаю и благодарю.</span>
+            </li>
+            <li>
+                <span class="num">7</span>
+                <span class="text">За то, что ты просто есть. И этого уже достаточно, чтобы моё сердце было полным.</span>
+            </li>
+            <li>
+                <span class="num">8</span>
+                <span class="text">За каждую бессонную ночь, за каждую заботу, за каждый твой тихий «я рядом».</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Письмо -->
+    <section>
+        <h2 class="section-title">Письмо для тебя</h2>
+        <div class="divider"></div>
+
+        <div class="letter">
+            <p>Дорогая мама,</p>
+            <p>
+                Иногда мне кажется, что я недостаточно говорю тебе, как сильно я тебя люблю.  
+                Жизнь бежит быстро, дни заполняются делами, а самые важные слова остаются  
+                где-то между «сейчас занят» и «потом скажу».
+            </p>
+            <p>
+                Но сегодня я хочу остановиться. Хочу посмотреть тебе в глаза (даже если  
+                через эти строки) и сказать:
+            </p>
+            <p>
+                <strong>Я люблю тебя больше, чем могу выразить словами.</strong>
+            </p>
+            <p>
+                Люблю твои руки, которые столько раз меня обнимали.  
+                Люблю твой голос, который успокаивает даже тогда, когда всё рушится.  
+                Люблю твою улыбку, которая делает любой день светлее.  
+                Люблю твою силу — ту, которую ты часто прячешь, чтобы я не волновался.
+            </p>
+            <p>
+                Ты — мой самый большой подарок в этой жизни.  
+                Спасибо тебе за то, что ты выбрала быть моей мамой.  
+                Спасибо за каждую жертву, о которой я, возможно, даже не знаю.  
+                Спасибо за то, что ты любишь меня таким, какой я есть.
+            </p>
+            <p>
+                Я обещаю стараться становиться лучше — не только для себя,  
+                но и для тебя. Чтобы ты могла гордиться. Чтобы ты могла  
+                отдыхать, зная, что я в порядке. Чтобы ты улыбалась чаще.
+            </p>
+            <p class="signature">С бесконечной любовью,<br>твой ребёнок</p>
+        </div>
+    </section>
+
+    <!-- Воспоминания -->
+    <section>
+        <h2 class="section-title">Маленькие моменты, которые я храню</h2>
+        <div class="divider"></div>
+
+        <div class="memory-grid">
+            <div class="memory">
+                <div class="emoji">🌙</div>
+                <h3>Ночные сказки</h3>
+                <p>Когда ты читала мне перед сном, и весь мир становился добрым и спокойным.</p>
+            </div>
+            <div class="memory">
+                <div class="emoji">🍲</div>
+                <h3>Твой борщ</h3>
+                <p>Никакой ресторан в мире не сравнится с едой, приготовленной твоими руками.</p>
+            </div>
+            <div class="memory">
+                <div class="emoji">🤝</div>
+                <h3>Твоя рука</h3>
+                <p>Как ты держала меня за руку, когда мне было страшно идти в школу или к врачу.</p>
+            </div>
+            <div class="memory">
+                <div class="emoji">💬</div>
+                <h3>Длинные разговоры</h3>
+                <p>Те вечера, когда мы просто говорили обо всём на свете, и время останавливалось.</p>
+            </div>
+            <div class="memory">
+                <div class="emoji">🌧️</div>
+                <h3>Поддержка в трудностях</h3>
+                <p>Когда всё шло не так, ты всегда находила способ сказать: «Мы справимся».</p>
+            </div>
+            <div class="memory">
+                <div class="emoji">🌸</div>
+                <h3>Твоя улыбка</h3>
+                <p>Самое красивое, что я видел в жизни. Она до сих пор делает меня счастливым.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обещание -->
+    <section>
+        <div class="promise">
+            <h2>Моё обещание тебе</h2>
+            <p>
+                Я обещаю чаще говорить «я тебя люблю».  
+                Обещаю звонить просто так, без повода.  
+                Обещаю быть рядом, когда тебе будет нужна моя поддержка.
+            </p>
+            <p>
+                Обещаю беречь тебя так же, как ты всю жизнь берегла меня.  
+                Обещаю радовать тебя маленькими знаками внимания.  
+                Обещаю помнить, что ты — самое важное в моей жизни.
+            </p>
+            <p style="margin-top: 1.8rem; font-size: 1.3rem; font-weight: 500;">
+                Спасибо, что ты моя мама. ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="big-heart">❤️</div>
+        <h2>Я люблю тебя, мама</h2>
+        <p>Навсегда и сильнее, чем вчера.</p>
+        <p style="margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.7;">
+            Этот сайт создан с любовью специально для тебя
+        </p>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['❤️', '💕', '💗', '💖', '💓', '💝'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 14) + 'px';
+            heart.style.animationDuration = (Math.random() * 10 + 12) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        // Create initial hearts and keep adding
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 400);
+        }
+        setInterval(createHeart, 1800);
+
+        // Smooth scroll for the hint
+        document.querySelector('.scroll-hint').addEventListener('click', () => {
+            window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
